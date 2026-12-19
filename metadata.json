@@ -1,0 +1,6 @@
+{
+  "name": "ORA BAND",
+  "description": "Electronics retail & B2B shop management — browse electronics, place retail & GST business orders, track invoices/returns, and manage inventory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

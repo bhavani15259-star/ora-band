@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users Management — ORA BAND</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ace6b96765a73128===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#183D5E',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'secondary': '#516072',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#334155',
+        'surface': '#F4F6F9',
+        'on-surface': '#171C22',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EFF3F8',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#D8E0EA',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#334155',
+        'on-info': '#FFFFFF',
+        'info-container': '#E2E8F0',
+        'on-info-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+        'rail-width': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- TopBar -->
+    <header data-component-id="navigation-top-bar" data-component-type="navigation" data-component-variant="top-bar" class="sticky top-0 z-30 h-14 bg-surface-container-lowest border-b border-outline-variant px-4 md:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg">OB</div>
+        <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">ORA BAND</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+          <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Share App</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded bg-primary-soft text-on-primary-soft hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">install_desktop</span>
+          <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Install app</span>
+        </button>
+        <div class="inline-flex items-center gap-2 pl-2 border-l border-outline-variant">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">BV</span>
+          <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- LeftNavRail (>=768px) -->
+      <aside data-component-id="navigation-left-rail" data-component-type="navigation" data-component-variant="left-rail" class="hidden md:flex w-[240px] shrink-0 bg-surface-container-lowest border-r border-outline-variant p-3 flex-col gap-1 sticky top-14 min-h-[calc(100vh-3.5rem)] self-start">
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Catalog / Cart</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Orders</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Restock &amp; Products</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">KPI</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Approvals</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 p-page-mobile md:p-page-desktop pb-24 md:pb-8">
+        <div class="max-w-6xl mx-auto flex flex-col gap-6">
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Users Management</h1>
+            <span class="font-body text-body-sm text-on-surface-variant">Client role is always shown to people as &#34;User&#34;.</span>
+          </div>
+
+          <!-- Top Card: ADD BY GMAIL -->
+          <section aria-labelledby="add-gmail-heading" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-4">
+            <h2 id="add-gmail-heading" class="font-headline text-title-md text-on-surface uppercase tracking-wide">Add by Gmail (Pre-add Worker)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+              <div class="md:col-span-5">
+                <label class="block font-label text-label-md text-on-surface-variant mb-1" for="worker-gmail">Gmail Address</label>
+                <input id="worker-gmail" type="email" placeholder="worker.name@gmail.com" class="w-full min-h-[44px] rounded border-outline-variant text-body-md text-on-surface">
+              </div>
+              <div class="md:col-span-4">
+                <label class="block font-label text-label-md text-on-surface-variant mb-1" for="worker-region">Assigned Region (optional)</label>
+                <input id="worker-region" type="text" placeholder="e.g., Bengaluru South" class="w-full min-h-[44px] rounded border-outline-variant text-body-md text-on-surface">
+              </div>
+              <div class="md:col-span-3">
+                <button type="button" class="w-full min-h-[44px] px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">Pre-add as Worker</button>
+              </div>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant">This Gmail receives the Worker role automatically on its first Google sign-in.</p>
+
+            <!-- Pending Pre-added Gmail Invites -->
+            <div class="pt-3 border-t border-outline-variant flex flex-wrap items-center gap-2">
+              <span class="font-label text-label-sm text-on-surface-variant">Pending invites:</span>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-body text-body-sm text-on-surface">
+                kiran.sales@gmail.com (Bengaluru North)
+                <button type="button" aria-label="Remove invite" class="text-error font-label text-label-sm">Remove</button>
+              </span>
+            </div>
+          </section>
+
+          <!-- Users List (>=768px Table) -->
+          <div class="hidden md:block bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Name</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Email</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Role</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Status</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Assigned Region</th>
+                  <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-variant">Created</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-4 py-3 font-label text-label-md text-on-surface">
+                    <div class="flex items-center gap-1.5">
+                      <span>BHAVANI V</span>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">shield_lock</span>
+                        Primary admin
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface">bhavani15259@gamil.com</td>
+                  <td class="px-4 py-3">
+                    <select disabled aria-label="Primary admin role" class="min-h-[36px] rounded border-outline-variant bg-surface-container text-body-sm text-on-surface-variant opacity-60 cursor-not-allowed">
+                      <option selected>Admin</option>
+                    </select>
+                    <p class="font-body text-body-sm text-on-surface-variant mt-0.5">Primary admin — cannot be disabled or demoted</p>
+                  </td>
+                  <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">HQ</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">01 Nov 2026</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-label text-label-md text-on-surface">Vikram Rao</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface">vikram.rao@gmail.com</td>
+                  <td class="px-4 py-3">
+                    <select aria-label="Role for Vikram Rao" class="min-h-[36px] rounded border-outline-variant text-body-sm text-on-surface">
+                      <option>User</option>
+                      <option selected>Worker</option>
+                      <option>Admin</option>
+                    </select>
+                  </td>
+                  <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">Bengaluru East</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">12 Nov 2026</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-label text-label-md text-on-surface">Ananya Sharma</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface">ananya.s@gmail.com</td>
+                  <td class="px-4 py-3">
+                    <select aria-label="Role for Ananya Sharma" class="min-h-[36px] rounded border-outline-variant text-body-sm text-on-surface">
+                      <option selected>User</option>
+                      <option>Worker</option>
+                      <option>Admin</option>
+                    </select>
+                  </td>
+                  <td class="px-4 py-3"><span class="inline-flex px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Disabled</span></td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant">—</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-on-surface-variant tabular-nums">04 Dec 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Stacked Cards (<768px) -->
+          <div class="md:hidden flex flex-col gap-3">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-lg text-on-surface">BHAVANI V</span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm">Primary admin</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">bhavani15259@gamil.com</p>
+              <p class="font-body text-body-sm text-on-surface-variant">Cannot be disabled or demoted</p>
+            </article>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- BottomNavBar (<768px) -->
+    <nav data-component-id="navigation-bottom-bar" data-component-type="navigation" data-component-variant="bottom-bar" aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-1 grid grid-cols-4 gap-1">
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Catalog</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] rounded text-primary bg-primary-soft">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Users</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

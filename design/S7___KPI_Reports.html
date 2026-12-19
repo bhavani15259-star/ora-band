@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KPI Reports — ORA BAND</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ace6b96765a73128===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#183D5E',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'secondary': '#516072',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#334155',
+        'surface': '#F4F6F9',
+        'on-surface': '#171C22',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EFF3F8',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#D8E0EA',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#334155',
+        'on-info': '#FFFFFF',
+        'info-container': '#E2E8F0',
+        'on-info-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+        'rail-width': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- TopBar -->
+    <header data-component-id="navigation-top-bar" data-component-type="navigation" data-component-variant="top-bar" class="sticky top-0 z-30 h-14 bg-surface-container-lowest border-b border-outline-variant px-4 md:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg">OB</div>
+        <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">ORA BAND</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+          <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Share App</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded bg-primary-soft text-on-primary-soft hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">install_desktop</span>
+          <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Install app</span>
+        </button>
+        <div class="inline-flex items-center gap-2 pl-2 border-l border-outline-variant">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">BV</span>
+          <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 flex">
+      <!-- LeftNavRail (>=768px) -->
+      <aside data-component-id="navigation-left-rail" data-component-type="navigation" data-component-variant="left-rail" class="hidden md:flex w-[240px] shrink-0 bg-surface-container-lowest border-r border-outline-variant p-3 flex-col gap-1 sticky top-14 min-h-[calc(100vh-3.5rem)] self-start">
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Catalog / Cart</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Orders</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Restock &amp; Products</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">KPI</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Approvals</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 p-page-mobile md:p-page-desktop pb-24 md:pb-8">
+        <div class="max-w-6xl mx-auto flex flex-col gap-6">
+
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">KPI Reports</h1>
+            <div class="flex flex-wrap items-center gap-3">
+              <div role="group" aria-label="Date range" class="inline-flex rounded-lg bg-surface-container-lowest border border-outline-variant p-1">
+                <button type="button" class="px-3 py-1.5 rounded text-on-surface-variant font-label text-label-md">Today</button>
+                <button type="button" class="px-3 py-1.5 rounded text-on-surface-variant font-label text-label-md">7 days</button>
+                <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">30 days</button>
+                <button type="button" class="px-3 py-1.5 rounded text-on-surface-variant font-label text-label-md">All</button>
+              </div>
+              <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-dark font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Export All CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Top Visual Analytics Charts (2-col desktop, 1-col mobile) -->
+          <section aria-label="Visual Analytics" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <!-- 1. Revenue by category -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col gap-4">
+              <h2 class="font-headline text-title-md text-on-surface">Revenue by category</h2>
+              <div class="flex flex-col gap-3">
+                <div class="grid grid-cols-12 items-center gap-3">
+                  <span class="col-span-4 font-body text-body-sm text-on-surface">Laptops</span>
+                  <div class="col-span-5 h-3 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+                    <div class="h-full bg-primary rounded-full w-full"></div>
+                  </div>
+                  <span class="col-span-3 font-label text-label-md text-on-surface text-right tabular-nums">₹1,69,980</span>
+                </div>
+                <div class="grid grid-cols-12 items-center gap-3">
+                  <span class="col-span-4 font-body text-body-sm text-on-surface">Cameras</span>
+                  <div class="col-span-5 h-3 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+                    <div class="h-full bg-primary rounded-full w-[67%]"></div>
+                  </div>
+                  <span class="col-span-3 font-label text-label-md text-on-surface text-right tabular-nums">₹1,14,500</span>
+                </div>
+                <div class="grid grid-cols-12 items-center gap-3">
+                  <span class="col-span-4 font-body text-body-sm text-on-surface">Smartphones</span>
+                  <div class="col-span-5 h-3 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+                    <div class="h-full bg-primary rounded-full w-[47%]"></div>
+                  </div>
+                  <span class="col-span-3 font-label text-label-md text-on-surface text-right tabular-nums">₹79,900</span>
+                </div>
+                <div class="grid grid-cols-12 items-center gap-3">
+                  <span class="col-span-4 font-body text-body-sm text-on-surface">Audio</span>
+                  <div class="col-span-5 h-3 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+                    <div class="h-full bg-primary rounded-full w-[15%]"></div>
+                  </div>
+                  <span class="col-span-3 font-label text-label-md text-on-surface text-right tabular-nums">₹24,990</span>
+                </div>
+                <div class="grid grid-cols-12 items-center gap-3">
+                  <span class="col-span-4 font-body text-body-sm text-on-surface">Accessories</span>
+                  <div class="col-span-5 h-3 rounded-full bg-surface-container-low border border-outline-variant overflow-hidden">
+                    <div class="h-full bg-primary rounded-full w-[5%]"></div>
+                  </div>
+                  <span class="col-span-3 font-label text-label-md text-on-surface text-right tabular-nums">₹7,497</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Inventory health -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-title-md text-on-surface">Inventory health</h2>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">59 total SKUs</span>
+              </div>
+
+              <div class="h-4 w-full rounded-full overflow-hidden flex bg-surface-container-lowest">
+                <div class="h-full bg-success w-[81%] border-r border-surface-container-lowest"></div>
+                <div class="h-full bg-warning w-[14%] border-r border-surface-container-lowest"></div>
+                <div class="h-full bg-error w-[5%]"></div>
+              </div>
+
+              <div class="pt-4 border-t border-outline-variant grid grid-cols-3 gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-sm bg-success shrink-0"></span>
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Healthy</p>
+                    <p class="font-headline text-title-md text-on-surface tabular-nums">48</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-sm bg-warning shrink-0"></span>
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Low</p>
+                    <p class="font-headline text-title-md text-on-surface tabular-nums">8</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-sm bg-error shrink-0"></span>
+                  <div>
+                    <p class="font-body text-body-sm text-on-surface-variant">Out</p>
+                    <p class="font-headline text-title-md text-on-surface tabular-nums">3</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Detailed KPI Tables -->
+          <!-- 1. Summary KPIs -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-on-surface">1. Summary KPIs</h2>
+              <button type="button" class="min-h-[36px] px-3 py-1 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low">Export CSV</button>
+            </div>
+            <div class="hidden md:block">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant">Metric</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Value</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant tabular-nums">
+                  <tr><td class="px-5 py-2.5 text-body-md">Net Revenue</td><td class="px-5 py-2.5 text-right font-label">₹3,96,867</td></tr>
+                  <tr><td class="px-5 py-2.5 text-body-md">Orders Count</td><td class="px-5 py-2.5 text-right font-label">14</td></tr>
+                  <tr><td class="px-5 py-2.5 text-body-md">Average Order Value (AOV)</td><td class="px-5 py-2.5 text-right font-label">₹28,348</td></tr>
+                  <tr><td class="px-5 py-2.5 text-body-md">Gross Margin % (ex-GST; &#34;—&#34; when revenue is 0)</td><td class="px-5 py-2.5 text-right font-label">22.4%</td></tr>
+                  <tr><td class="px-5 py-2.5 text-body-md">Outstanding Payments</td><td class="px-5 py-2.5 text-right font-label">₹64,500</td></tr>
+                  <tr><td class="px-5 py-2.5 text-body-md">Low-Stock Count</td><td class="px-5 py-2.5 text-right font-label">8</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="md:hidden divide-y divide-outline-variant tabular-nums">
+              <div class="px-4 py-3 flex justify-between"><span class="text-body-sm text-on-surface-variant">Net Revenue</span><span class="font-label">₹3,96,867</span></div>
+              <div class="px-4 py-3 flex justify-between"><span class="text-body-sm text-on-surface-variant">Orders</span><span class="font-label">14</span></div>
+              <div class="px-4 py-3 flex justify-between"><span class="text-body-sm text-on-surface-variant">AOV</span><span class="font-label">₹28,348</span></div>
+              <div class="px-4 py-3 flex justify-between"><span class="text-body-sm text-on-surface-variant">Gross Margin %</span><span class="font-label">22.4%</span></div>
+            </div>
+          </section>
+
+          <!-- 2. Revenue by Category & 3. Retail vs Business Split -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between gap-2">
+                <h2 class="font-headline text-title-md text-on-surface">2. Revenue by Category</h2>
+                <button type="button" class="min-h-[36px] px-3 py-1 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low">Export CSV</button>
+              </div>
+              <table class="w-full text-left border-collapse tabular-nums">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant">Category</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Revenue (₹)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant text-body-sm">
+                  <tr><td class="px-5 py-2.5">Laptops</td><td class="px-5 py-2.5 text-right font-label">₹1,69,980</td></tr>
+                  <tr><td class="px-5 py-2.5">Cameras</td><td class="px-5 py-2.5 text-right font-label">₹1,14,500</td></tr>
+                  <tr><td class="px-5 py-2.5">Smartphones</td><td class="px-5 py-2.5 text-right font-label">₹79,900</td></tr>
+                  <tr><td class="px-5 py-2.5">Audio</td><td class="px-5 py-2.5 text-right font-label">₹24,990</td></tr>
+                  <tr><td class="px-5 py-2.5">Accessories</td><td class="px-5 py-2.5 text-right font-label">₹7,497</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+              <div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between gap-2">
+                <h2 class="font-headline text-title-md text-on-surface">3. Retail vs Business Split</h2>
+                <button type="button" class="min-h-[36px] px-3 py-1 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low">Export CSV</button>
+              </div>
+              <table class="w-full text-left border-collapse tabular-nums">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant">Channel</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Orders</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Revenue (₹)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant text-body-sm">
+                  <tr><td class="px-5 py-2.5">Business (B2B)</td><td class="px-5 py-2.5 text-right">5</td><td class="px-5 py-2.5 text-right font-label">₹2,69,870</td></tr>
+                  <tr><td class="px-5 py-2.5">Retail</td><td class="px-5 py-2.5 text-right">9</td><td class="px-5 py-2.5 text-right font-label">₹1,26,997</td></tr>
+                </tbody>
+              </table>
+            </section>
+          </div>
+
+          <!-- 4. Inventory Health, 5. Top Products, 6. Returns by Reason -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-on-surface">4. Inventory Health &amp; 5. Top Products</h2>
+              <button type="button" class="min-h-[36px] px-3 py-1 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low">Export CSV</button>
+            </div>
+            <div class="hidden md:block">
+              <table class="w-full text-left border-collapse tabular-nums">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant">Product</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Stock</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Cost Value</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Units Sold</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Revenue</th>
+                    <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant text-body-sm">
+                  <tr>
+                    <td class="px-5 py-2.5 font-label">AeroBook Pro 14</td>
+                    <td class="px-5 py-2.5 text-right">14</td>
+                    <td class="px-5 py-2.5 text-right">₹9,10,000</td>
+                    <td class="px-5 py-2.5 text-right">2</td>
+                    <td class="px-5 py-2.5 text-right font-label">₹1,69,980</td>
+                    <td class="px-5 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Healthy</span></td>
+                  </tr>
+                  <tr>
+                    <td class="px-5 py-2.5 font-label">OptiShot Mirrorless</td>
+                    <td class="px-5 py-2.5 text-right">4</td>
+                    <td class="px-5 py-2.5 text-right">₹3,40,000</td>
+                    <td class="px-5 py-2.5 text-right">1</td>
+                    <td class="px-5 py-2.5 text-right font-label">₹1,14,500</td>
+                    <td class="px-5 py-2.5"><span class="inline-flex px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Low</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="md:hidden divide-y divide-outline-variant tabular-nums p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <div><p class="font-label text-label-md">AeroBook Pro 14</p><p class="text-body-sm text-on-surface-variant">Stock: 14 · Sold: 2</p></div>
+                <span class="font-label">₹1,69,980</span>
+              </div>
+              <div class="pt-3 flex items-center justify-between">
+                <div><p class="font-label text-label-md">OptiShot Mirrorless</p><p class="text-body-sm text-on-surface-variant">Stock: 4 · Sold: 1</p></div>
+                <span class="font-label">₹1,14,500</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. Returns by Reason -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-on-surface">6. Returns by Reason</h2>
+              <button type="button" class="min-h-[36px] px-3 py-1 rounded border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low">Export CSV</button>
+            </div>
+            <table class="w-full text-left border-collapse tabular-nums">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant">Reason</th>
+                  <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Count</th>
+                  <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">Credit Note Total</th>
+                  <th scope="col" class="px-5 py-2.5 font-label text-label-md text-on-surface-variant text-right">% of Returns</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant text-body-sm">
+                <tr><td class="px-5 py-2.5">Defective hardware</td><td class="px-5 py-2.5 text-right">1</td><td class="px-5 py-2.5 text-right">₹24,990</td><td class="px-5 py-2.5 text-right">50.0%</td></tr>
+                <tr><td class="px-5 py-2.5">Damaged packaging</td><td class="px-5 py-2.5 text-right">1</td><td class="px-5 py-2.5 text-right">₹7,497</td><td class="px-5 py-2.5 text-right">50.0%</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- BottomNavBar (<768px) -->
+    <nav data-component-id="navigation-bottom-bar" data-component-type="navigation" data-component-variant="bottom-bar" aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-1 grid grid-cols-4 gap-1">
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Catalog</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Orders</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] rounded text-primary bg-primary-soft">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">KPI</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

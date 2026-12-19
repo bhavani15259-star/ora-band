@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — ORA BAND</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ace6b96765a73128===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#183D5E',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'secondary': '#516072',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#334155',
+        'surface': '#F4F6F9',
+        'on-surface': '#171C22',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EFF3F8',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#D8E0EA',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#334155',
+        'on-info': '#FFFFFF',
+        'info-container': '#E2E8F0',
+        'on-info-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+        'rail-width': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-page-mobile md:p-page-desktop">
+
+    <main class="flex-1 flex items-center justify-center py-8">
+      <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+        <!-- Desktop Brand Context Panel (visible >=1024px) -->
+        <section class="hidden lg:flex lg:col-span-6 flex-col gap-6 pr-6">
+          <div class="inline-flex items-center gap-3">
+            <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md">OB</div>
+            <span class="font-headline text-headline-lg text-on-surface tracking-tight" data-design-text-token="headline-lg">ORA BAND</span>
+          </div>
+          <h1 class="font-headline text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+            Electronics retail &amp; B2B shop management
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-md" data-design-text-token="body-lg">
+            Browse electronics, place retail &amp; GST business orders, track invoices/returns, and manage inventory.
+          </p>
+          <div class="grid grid-cols-2 gap-3 pt-2 max-w-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">receipt_long</span>
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">GST Invoicing</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Retail &amp; B2B tax bills</p>
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-3.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">inventory_2</span>
+              <div>
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Live Stock</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Role-safe inventory</p>
+              </div>
+            </div>
+          </div>
+          <div class="max-w-md rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCO6lGPtmH3Edf-0Hn8sNbCmuEXXypuDkhXJgsGR4cjhdKOMQ_oZ0hYDwOvI_pB8O6cGkSMFEzBmCmhNRslPxbDeSuwTHBwiYRR6bgtcjrMztxPSZ7s_pk0ZxHtFsPvhRmjJtuWGAX98Oy2c6XLYk8aoxbuxBT8Aa5xVw-4B5hMG6YGz1eCQwdUG-WRZ1dvgRER4ErICoyWDT_7ZAgBaq9QM8_dTYIwCf8CaELdO5NA58dFaHM5QfK6" alt="ORA BAND thermal relief wearable" class="w-full h-44 object-cover" data-stitch-original-src="5f28335923a30d78===../../images/oraband-white.jpg">
+          </div>
+        </section>
+
+        <!-- Centered Login Card -->
+        <section class="lg:col-span-6 w-full max-w-md mx-auto">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+            <!-- Brand Header (always shown on mobile/tablet, compact on desktop) -->
+            <div class="flex flex-col items-center text-center gap-3">
+              <div class="w-12 h-12 rounded-lg bg-primary text-on-primary flex items-center justify-center font-headline text-headline-md">OB</div>
+              <div>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">ORA BAND</h2>
+                <p class="font-body text-body-md text-on-surface-variant mt-2 text-pretty" data-design-text-token="body-md">
+                  Browse electronics, place retail &amp; GST business orders, track invoices/returns, and manage inventory.
+                </p>
+              </div>
+            </div>
+
+            <!-- Single Auth Action: Sign in with Google -->
+            <div class="flex flex-col gap-3">
+              <button type="button" id="google-signin-btn" class="w-full min-h-[48px] px-4 py-3 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 flex items-center justify-center gap-3 transition-colors duration-state-change">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+                </svg>
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sign in with Google</span>
+              </button>
+
+              <!-- Dedicated Sign-In Error Alert Area -->
+              <div id="auth-error-alert" role="alert" class="rounded-lg bg-error-container border border-error p-3.5 flex items-start gap-2.5 text-on-error-container">
+                <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+                <div class="flex-1 min-w-0">
+                  <p class="font-label text-label-md" data-design-text-token="label-md">Sign-in failed (auth/popup-closed-by-user)</p>
+                  <p class="font-body text-body-sm mt-0.5" data-design-text-token="body-sm">The Google sign-in window was closed before completing authentication. Please try again.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle Footer Note -->
+            <p class="font-body text-body-sm text-on-surface-variant text-center border-t border-outline-variant pt-4" data-design-text-token="body-sm">
+              New Google accounts join as <strong class="font-semibold text-on-surface">User</strong> (client) automatically. Access is managed securely.
+            </p>
+          </div>
+
+          <!-- Optional Subtle Install App Hint Chip -->
+          <div class="mt-4 flex justify-center">
+            <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">install_mobile</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Install app for quick access</span>
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="text-center py-2">
+      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ORA BAND Electronics Retail &amp; B2B Management</p>
+    </footer>
+  </div>
+
+
+</body></html>

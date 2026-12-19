@@ -1,0 +1,363 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — ORA BAND</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ace6b96765a73128===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F4E79',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#183D5E',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#E9F1FF',
+        'on-primary-soft': '#1F4E79',
+        'secondary': '#516072',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2E8F0',
+        'on-secondary-container': '#334155',
+        'surface': '#F4F6F9',
+        'on-surface': '#171C22',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#EFF3F8',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#D8E0EA',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#991B1B',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'info': '#334155',
+        'on-info': '#FFFFFF',
+        'info-container': '#E2E8F0',
+        'on-info-container': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-mobile': '16px',
+        'page-desktop': '24px',
+        'rail-width': '240px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- TopBar -->
+    <header data-component-id="navigation-top-bar" data-component-type="navigation" data-component-variant="top-bar" class="sticky top-0 z-30 h-14 bg-surface-container-lowest border-b border-outline-variant px-4 md:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg">OB</div>
+        <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">ORA BAND</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">qr_code_2</span>
+          <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Share App</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-1.5 rounded bg-primary-soft text-on-primary-soft hover:bg-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">install_desktop</span>
+          <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Install app</span>
+        </button>
+        <div class="inline-flex items-center gap-2 pl-2 border-l border-outline-variant">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label text-label-md">BV</span>
+          <span class="px-2 py-0.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Shell Body -->
+    <div class="flex-1 flex">
+      <!-- LeftNavRail (>=768px) -->
+      <aside data-component-id="navigation-left-rail" data-component-type="navigation" data-component-variant="left-rail" class="hidden md:flex w-[240px] shrink-0 bg-surface-container-lowest border-r border-outline-variant p-3 flex-col gap-1 sticky top-14 min-h-[calc(100vh-3.5rem)] self-start">
+        <a href="#" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Catalog / Cart</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Orders</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Restock &amp; Products</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">KPI</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Users</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Approvals</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 min-w-0 p-page-mobile md:p-page-desktop pb-24 md:pb-8">
+        <div class="max-w-6xl mx-auto flex flex-col gap-6">
+
+          <!-- Search Bar -->
+          <section aria-label="Product Search" class="flex flex-col gap-4">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" aria-label="Search laptops, audio, cameras, accessories" placeholder="Search laptops, audio, cameras, accessories..." class="w-full min-h-[48px] pl-11 pr-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <!-- Category Chips (wrapped for zero horizontal scroll) -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-primary text-on-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">laptop_mac</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Laptops</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">headphones</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Audio</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">watch</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Wearables</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smartphone</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Smartphones</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Cameras</span>
+              </button>
+              <button type="button" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cable</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Accessories</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Low-Stock Alerts (Admin & Worker only; Hidden for User/client) -->
+          <section aria-labelledby="low-stock-heading" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 md:p-5 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[22px] text-warning" aria-hidden="true">warning</span>
+                <h2 id="low-stock-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Low-Stock Alerts</h2>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">
+                Admin &amp; Worker only · Hidden for User/client
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">OptiShot Mirrorless</p>
+                  <p class="font-body text-body-sm text-on-warning-container tabular-nums mt-0.5" data-design-text-token="body-sm">4 left</p>
+                </div>
+                <button type="button" class="shrink-0 min-h-[44px] px-3.5 py-2 rounded bg-primary text-on-primary hover:bg-primary-dark">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Restock</span>
+                </button>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SonicMax ANC Headphones</p>
+                  <p class="font-body text-body-sm text-on-warning-container tabular-nums mt-0.5" data-design-text-token="body-sm">6 left</p>
+                </div>
+                <button type="button" class="shrink-0 min-h-[44px] px-3.5 py-2 rounded bg-primary text-on-primary hover:bg-primary-dark">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Restock</span>
+                </button>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-low border border-outline-variant rounded-lg p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">PixelNova 5G</p>
+                  <p class="font-body text-body-sm text-on-warning-container tabular-nums mt-0.5" data-design-text-token="body-sm">8 left</p>
+                </div>
+                <button type="button" class="shrink-0 min-h-[44px] px-3.5 py-2 rounded bg-primary text-on-primary hover:bg-primary-dark">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Restock</span>
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <!-- New Arrivals -->
+          <section aria-labelledby="new-arrivals-heading" class="flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="new-arrivals-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">New Arrivals</h2>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Client (&#34;User&#34;) view shows only In stock / Out of stock</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-3">
+                  <div class="w-full h-36 rounded bg-surface-container border border-outline-variant flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[40px] text-on-surface-variant" aria-hidden="true">laptop_mac</span>
+                  </div>
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-sm mb-1" data-design-text-token="label-sm">Laptops</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">AeroBook Pro 14</h3>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹84,990</span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">In stock</span>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-3">
+                  <div class="w-full h-36 rounded bg-surface-container border border-outline-variant flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[40px] text-on-surface-variant" aria-hidden="true">headphones</span>
+                  </div>
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-sm mb-1" data-design-text-token="label-sm">Audio</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">SonicMax ANC Headphones</h3>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹24,990</span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">Low: 6 left</span>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-3">
+                  <div class="w-full h-36 rounded bg-surface-container border border-outline-variant flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[40px] text-on-surface-variant" aria-hidden="true">photo_camera</span>
+                  </div>
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-sm mb-1" data-design-text-token="label-sm">Cameras</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">OptiShot Mirrorless</h3>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹1,14,500</span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">Low: 4 left</span>
+                </div>
+              </article>
+
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-3">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbff_v_ggjA21qgLFJ5fZtBpm2RRS3QBONhIvcpqVL0pnBaeSeVwMBWUa7uSHmrSfn2KJpRT5qkLhWtU9A3LfoeM84dk5EMmtcJC1K5Ec8ZWUF1L5x5a_Pe6v9TLjgTdCAkx_LVzkMcpiEsvOu5jOQaGtXsqT2_GR2zjg6H9PJx_VMWD_dBkz_JPxYoXa8QA5KyM8Tz8XB-kI7NdVeHYfO3c7SIp-a3uphAB3Q6WRN3NFW3Qvb" alt="ORABAND in Black and White" class="w-full h-36 rounded object-cover border border-outline-variant" data-stitch-original-src="7c9320e31c23f5a9===../../images/oraband-duo.jpg">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label text-label-sm mb-1" data-design-text-token="label-sm">Wearables</span>
+                    <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">ORABAND (Black &amp; White)</h3>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹2,499</span>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">In stock</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- BottomNavBar (<768px) -->
+    <nav data-component-id="navigation-bottom-bar" data-component-type="navigation" data-component-variant="bottom-bar" aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-2 py-1 grid grid-cols-4 gap-1">
+      <a href="#" aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] rounded text-primary bg-primary-soft">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Catalog</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Orders</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Dashboard</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

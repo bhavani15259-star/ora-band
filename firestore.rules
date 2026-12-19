@@ -1,0 +1,360 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all (Pillar 1 / A8)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Core Helpers
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.@]+$');
+    }
+
+    function primaryAdminEmail() {
+      return 'bhavani15259@gmail.com';
+    }
+
+    function isPrimaryAdminToken() {
+      return isVerified() &&
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() == primaryAdminEmail();
+    }
+
+    function userDocPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function userExists() {
+      return isSignedIn() && exists(userDocPath(request.auth.uid));
+    }
+
+    function userData() {
+      return get(userDocPath(request.auth.uid)).data;
+    }
+
+    function isActiveUser() {
+      return isPrimaryAdminToken() || (userExists() && userData().status == 'active');
+    }
+
+    function isAdmin() {
+      return isPrimaryAdminToken() || (userExists() && userData().status == 'active' && userData().role == 'admin');
+    }
+
+    function isWorker() {
+      return userExists() && userData().status == 'active' && userData().role == 'worker';
+    }
+
+    function isStaff() {
+      return isAdmin() || isWorker();
+    }
+
+    function isValidStr(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidNonEmptyStr(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints (anti-update-gap)
+    // -------------------------------------------------------------------------
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email', 'name', 'role', 'status', 'assignedRegion', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'name', 'role', 'status', 'assignedRegion', 'createdAt']) &&
+        isValidNonEmptyStr(data.uid, 128) &&
+        isValidNonEmptyStr(data.email, 200) &&
+        isValidStr(data.name, 160) &&
+        data.role in ['admin', 'worker', 'client'] &&
+        data.status in ['active', 'disabled'] &&
+        isValidStr(data.assignedRegion, 120) &&
+        isValidNonEmptyStr(data.createdAt, 60);
+    }
+
+    function isValidPreAuthWorker(data) {
+      return data.keys().hasAll(['email', 'role', 'assignedRegion', 'addedBy', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'assignedRegion', 'addedBy', 'createdAt']) &&
+        isValidNonEmptyStr(data.email, 200) &&
+        data.role == 'worker' &&
+        isValidStr(data.assignedRegion, 120) &&
+        isValidNonEmptyStr(data.addedBy, 128) &&
+        isValidNonEmptyStr(data.createdAt, 60);
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll(['id', 'name', 'category', 'price', 'cost', 'stock', 'imageUrl', 'description', 'status']) &&
+        data.keys().hasOnly(['id', 'name', 'category', 'price', 'cost', 'stock', 'imageUrl', 'description', 'status']) &&
+        isValidNonEmptyStr(data.id, 128) &&
+        isValidNonEmptyStr(data.name, 160) &&
+        data.category in ['Laptops', 'Audio', 'Wearables', 'Smartphones', 'Cameras', 'Accessories'] &&
+        data.price is number && data.price >= 0 &&
+        data.cost is number && data.cost >= 0 &&
+        data.stock is number && data.stock >= 0 &&
+        isValidStr(data.imageUrl, 1000) &&
+        isValidStr(data.description, 1000) &&
+        data.status in ['active', 'archived'];
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasAll(['id', 'type', 'name', 'email', 'phone', 'businessName', 'gstin', 'address', 'paymentTerms']) &&
+        data.keys().hasOnly(['id', 'type', 'name', 'email', 'phone', 'businessName', 'gstin', 'address', 'paymentTerms', 'createdBy']) &&
+        isValidNonEmptyStr(data.id, 128) &&
+        data.type in ['retail', 'business'] &&
+        isValidStr(data.name, 160) &&
+        isValidStr(data.email, 200) &&
+        isValidStr(data.phone, 60) &&
+        isValidStr(data.businessName, 200) &&
+        isValidStr(data.gstin, 20) &&
+        data.gstin.matches('^([0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1})?$') &&
+        isValidStr(data.address, 400) &&
+        isValidStr(data.paymentTerms, 40);
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['id', 'invoiceNo', 'customerId', 'createdBy', 'lines', 'subtotal', 'gstIncluded', 'total', 'paymentTerms', 'paymentStatus', 'status', 'dueDate', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'invoiceNo', 'customerId', 'createdBy', 'lines', 'subtotal', 'gstIncluded', 'total', 'paymentTerms', 'paymentStatus', 'status', 'dueDate', 'createdAt', 'customerName', 'customerEmail', 'customerType', 'customerGstin', 'customerAddress', 'customerPhone', 'requestedByName', 'decisionNote']) &&
+        isValidNonEmptyStr(data.id, 128) &&
+        isValidNonEmptyStr(data.invoiceNo, 40) &&
+        isValidNonEmptyStr(data.customerId, 128) &&
+        isValidNonEmptyStr(data.createdBy, 128) &&
+        data.lines is list && data.lines.size() >= 1 && data.lines.size() <= 50 &&
+        data.subtotal is number && data.subtotal >= 0 &&
+        data.gstIncluded is number && data.gstIncluded >= 0 &&
+        data.total is number && data.total >= 0 &&
+        isValidStr(data.paymentTerms, 40) &&
+        data.paymentStatus in ['paid', 'unpaid'] &&
+        data.status in ['pending_approval', 'approved', 'rejected', 'returned'] &&
+        isValidStr(data.dueDate, 40) &&
+        isValidNonEmptyStr(data.createdAt, 60);
+    }
+
+    function isValidCreditNote(data) {
+      return data.keys().hasAll(['id', 'invoiceNo', 'lines', 'reason', 'amount', 'restocked', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'invoiceNo', 'lines', 'reason', 'amount', 'restocked', 'createdAt', 'orderId', 'processedBy']) &&
+        isValidNonEmptyStr(data.id, 128) &&
+        isValidNonEmptyStr(data.invoiceNo, 40) &&
+        data.lines is list && data.lines.size() >= 1 && data.lines.size() <= 50 &&
+        data.reason in ['Defective hardware', 'Wrong model', 'Damaged packaging', 'Changed mind'] &&
+        data.amount is number && data.amount >= 0 &&
+        data.restocked is bool &&
+        isValidNonEmptyStr(data.createdAt, 60);
+    }
+
+    function isValidStockMovement(data) {
+      return data.keys().hasAll(['id', 'productId', 'change', 'reason', 'requestedBy', 'approvedBy', 'status', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'productId', 'change', 'reason', 'requestedBy', 'approvedBy', 'status', 'createdAt', 'productName', 'requestedByName']) &&
+        isValidNonEmptyStr(data.id, 128) &&
+        isValidNonEmptyStr(data.productId, 128) &&
+        data.change is number &&
+        isValidStr(data.reason, 300) &&
+        isValidNonEmptyStr(data.requestedBy, 128) &&
+        isValidStr(data.approvedBy, 128) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        isValidNonEmptyStr(data.createdAt, 60);
+    }
+
+    function isValidApproval(data) {
+      return data.keys().hasAll(['id', 'type', 'refId', 'amount', 'requestedBy', 'status', 'decidedBy', 'decidedAt']) &&
+        data.keys().hasOnly(['id', 'type', 'refId', 'amount', 'requestedBy', 'status', 'decidedBy', 'decidedAt', 'decisionNote', 'summaryTitle', 'summaryDetail', 'requestedByName', 'createdAt']) &&
+        isValidNonEmptyStr(data.id, 128) &&
+        data.type in ['order', 'stock'] &&
+        isValidNonEmptyStr(data.refId, 128) &&
+        data.amount is number && data.amount >= 0 &&
+        isValidNonEmptyStr(data.requestedBy, 128) &&
+        data.status in ['pending', 'approved', 'rejected'] &&
+        isValidStr(data.decidedBy, 128) &&
+        isValidStr(data.decidedAt, 60);
+    }
+
+    function isValidActivityLog(data) {
+      return data.keys().hasAll(['id', 'who', 'action', 'details', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'who', 'action', 'details', 'createdAt']) &&
+        isValidNonEmptyStr(data.id, 128) &&
+        isValidNonEmptyStr(data.who, 200) &&
+        isValidNonEmptyStr(data.action, 120) &&
+        isValidStr(data.details, 800) &&
+        isValidNonEmptyStr(data.createdAt, 60);
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['shopName', 'address', 'gstRate', 'ownerEmail', 'approvalThreshold']) &&
+        data.keys().hasOnly(['shopName', 'address', 'gstRate', 'ownerName', 'ownerEmail', 'gstin', 'approvalThreshold', 'spreadsheetId', 'lastSyncedAt']) &&
+        isValidNonEmptyStr(data.shopName, 160) &&
+        isValidStr(data.address, 400) &&
+        data.gstRate is number && data.gstRate >= 0 && data.gstRate <= 100 &&
+        isValidStr(data.ownerEmail, 200) &&
+        data.approvalThreshold is number && data.approvalThreshold >= 0;
+    }
+
+    // -------------------------------------------------------------------------
+    // /test/connection — startup connectivity ping (read-only)
+    // -------------------------------------------------------------------------
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    // -------------------------------------------------------------------------
+    // /users/{uid}
+    // -------------------------------------------------------------------------
+    match /users/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isSignedIn() &&
+        isValidId(uid) &&
+        request.auth.uid == uid &&
+        isValidUser(incoming()) &&
+        incoming().uid == uid &&
+        incoming().email.lower() == request.auth.token.email.lower() &&
+        incoming().status == 'active' &&
+        (
+          (incoming().role == 'admin' && isPrimaryAdminToken()) ||
+          (incoming().role == 'worker' && exists(/databases/$(database)/documents/preAuthorizedWorkers/$(request.auth.token.email.lower()))) ||
+          (incoming().role == 'client')
+        );
+
+      allow update: if isAdmin() &&
+        isValidId(uid) &&
+        isValidUser(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        incoming().createdAt == existing().createdAt &&
+        // Nobody can change their own role
+        (uid != request.auth.uid || incoming().role == existing().role) &&
+        // Primary admin cannot be disabled or demoted
+        (
+          existing().email.lower() != primaryAdminEmail() ||
+          (incoming().role == 'admin' && incoming().status == 'active')
+        );
+
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // /preAuthorizedWorkers/{email}
+    // -------------------------------------------------------------------------
+    match /preAuthorizedWorkers/{email} {
+      allow get: if isSignedIn() && (isAdmin() || (request.auth.token.email is string && request.auth.token.email.lower() == email.lower()));
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidPreAuthWorker(incoming()) && incoming().email.lower() == email.lower();
+      allow delete: if isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // /products/{productId}
+    // -------------------------------------------------------------------------
+    match /products/{productId} {
+      allow get: if isActiveUser() && isValidId(productId) && (isAdmin() || existing().status == 'active');
+      allow list: if isActiveUser() && (isAdmin() || resource.data.status == 'active');
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming());
+      allow update: if isAdmin() && isValidId(productId) && isValidProduct(incoming());
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    // -------------------------------------------------------------------------
+    // /customers/{customerId}
+    // -------------------------------------------------------------------------
+    match /customers/{customerId} {
+      allow get: if isActiveUser() && isValidId(customerId) && (isAdmin() || existing().createdBy == request.auth.uid);
+      allow list: if isActiveUser() && (isAdmin() || resource.data.createdBy == request.auth.uid);
+      allow create: if isActiveUser() && isValidId(customerId) && isValidCustomer(incoming()) && (isAdmin() || incoming().createdBy == request.auth.uid);
+      allow update: if isAdmin() && isValidId(customerId) && isValidCustomer(incoming());
+      allow delete: if isAdmin() && isValidId(customerId);
+    }
+
+    // -------------------------------------------------------------------------
+    // /orders/{orderId}
+    // -------------------------------------------------------------------------
+    match /orders/{orderId} {
+      allow get: if isActiveUser() && isValidId(orderId) && (isAdmin() || existing().createdBy == request.auth.uid);
+      allow list: if isActiveUser() && (isAdmin() || resource.data.createdBy == request.auth.uid);
+      allow create: if isActiveUser() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().createdBy == request.auth.uid &&
+        (isAdmin() || incoming().status == 'pending_approval');
+      allow update: if isAdmin() && isValidId(orderId) && isValidOrder(incoming()) && incoming().createdBy == existing().createdBy;
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // /creditNotes/{creditNoteId}
+    // -------------------------------------------------------------------------
+    match /creditNotes/{creditNoteId} {
+      allow get, list: if isActiveUser() && (isAdmin() || isWorker() || resource.data.processedBy == request.auth.uid);
+      allow create: if isAdmin() && isValidId(creditNoteId) && isValidCreditNote(incoming());
+      allow update, delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // /stockMovements/{movementId}
+    // -------------------------------------------------------------------------
+    match /stockMovements/{movementId} {
+      allow get: if isActiveUser() && isValidId(movementId) && (isAdmin() || existing().requestedBy == request.auth.uid);
+      allow list: if isActiveUser() && (isAdmin() || resource.data.requestedBy == request.auth.uid);
+      allow create: if isActiveUser() &&
+        isValidId(movementId) &&
+        isValidStockMovement(incoming()) &&
+        incoming().requestedBy == request.auth.uid &&
+        (
+          isAdmin() ||
+          (isWorker() && incoming().status == 'pending')
+        );
+      allow update: if isAdmin() && isValidId(movementId) && isValidStockMovement(incoming());
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // /approvals/{approvalId}
+    // -------------------------------------------------------------------------
+    match /approvals/{approvalId} {
+      allow get: if isActiveUser() && isValidId(approvalId) && (isAdmin() || existing().requestedBy == request.auth.uid);
+      allow list: if isAdmin();
+      allow create: if isActiveUser() &&
+        isValidId(approvalId) &&
+        isValidApproval(incoming()) &&
+        incoming().requestedBy == request.auth.uid &&
+        incoming().status == 'pending';
+      allow update: if isAdmin() && isValidId(approvalId) && isValidApproval(incoming());
+      allow delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // /ActivityLog/{logId} (append-only: authenticated create, admin read)
+    // -------------------------------------------------------------------------
+    match /ActivityLog/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(logId) && isValidActivityLog(incoming());
+      allow update, delete: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // /Settings/shop
+    // -------------------------------------------------------------------------
+    match /Settings/shop {
+      allow get: if isActiveUser();
+      allow create, update: if isAdmin() && isValidSettings(incoming());
+      allow delete: if false;
+    }
+  }
+}
